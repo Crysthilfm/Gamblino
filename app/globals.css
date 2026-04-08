@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAFAFA;
+  --foreground: #333333;
+  --bg-dark: #FAFAFA;
+  --panel-bg: rgba(255, 255, 255, 0.7);
+  --accent-cyan: #2D9CDB; /* Primary blue */
+  --accent-purple: #F2C94C; /* Vibrant yellow */
+  --accent-red: #EB5757; /* Festive red */
+  --text-main: #333333;
+  --text-dim: #7A7A7A;
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --neon-glow: 0 4px 15px rgba(0, 0, 0, 0.08); /* neutral shadow */
 }
 
 @theme inline {
@@ -12,15 +21,30 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
+  background-color: var(--background);
+  /* Neutral gradient to keep things clean */
+  background-image: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    radial-gradient(#2D9CDB 3px, transparent 3px),
+    radial-gradient(#F2C94C 3px, transparent 3px),
+    radial-gradient(#EB5757 3px, transparent 3px);
+  background-size: 80px 80px;
+  background-position: 0 0, 30px 40px, 60px 10px;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: -1;
 }

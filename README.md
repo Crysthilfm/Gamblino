@@ -1,6 +1,12 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gamblino
 
-## Getting Started
+Gamblino is a simple, fun playground web application designed for random and chance-based activities. It currently features a **Lotto** drawing simulator and an interactive **3D Dice** simulator. 
+
+This project was crafted with the use of groundbreaking **AI** and **Antigravity** capabilities, demonstrating the power of rapid, aesthetic-driven design development!
+
+---
+
+## 🚀 Getting Started
 
 First, run the development server:
 
@@ -16,21 +22,34 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tools Used
+- **Framework:** [Next.js](https://nextjs.org/) (App Router format)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) alongside custom Vanilla CSS overrides.
+- **Animation:** CSS `preserve-3d` and custom `@keyframes` used to map a native 3D mesh rendering engine for dice right from the DOM!
+- **AI Tooling:** Antigravity 
 
-## Learn More
+## 🧩 Components
+The app primarily relies on three dedicated routing pages:
 
-To learn more about Next.js, take a look at the following resources:
+1. **Lotto Simulator (`/`):** 
+   A sleek Next.js layout where users can specify the size and max constraint. Hitting "Start Draw" reveals cleanly styled primary color nodes expanding to reveal sequentially generated randomized numbers.
+   
+2. **Dice Simulator (`/dice`):**
+   A simulator featuring a hand-crafted 3D tumbling CSS dice. Clicking "Shake" activates a rolling 1.5s tumbling 3D animation before locking onto a random 1-6 value.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **About Dashboard (`/about`):**
+   The application's informational hub summarizing the scope of the project, complete with a message for aspiring developers and **three endlessly spinning filler 3D dice** looping seamlessly across the bottom.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 💡 A Message to Aspiring Vibe Coders
+> *"Never stop building. The gap between your ideas and reality is bridged simply by trying, breaking things, and trying again. Keep pushing the boundaries of what you can create—your vibe and imagination are your greatest tools as a developer."*
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👨‍💻 Creator
+**Michael Rei Ricamata** — Owner & Creator  
+If you have any feedback or business offers, please don't hesitate to reach out!  
+📫 Email: [michael.ricamata@outlook.com](mailto:michael.ricamata@outlook.com)

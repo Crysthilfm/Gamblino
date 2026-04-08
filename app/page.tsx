@@ -1,65 +1,90 @@
+'use client';
 import Image from "next/image";
+import React, { useState, useEffect, useCallback } from 'react';
+import Navbar from "./component/navbar";
 
-export default function Home() {
+export default function Lotto() {
+  const [numbers, setNumbers] = useState([1, 2, 3, 4, 5, 6]);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(-1);
+
+  const generateLotto = async () => {
+    setIsGenerating(true);
+    setNumbers([1, 2, 3, 4, 5, 6]);
+    
+    for (let i = 0; i < 6; i++) {
+      setCurrentIndex(i);
+      // 2-second delay per number to show the "shuffling" animation
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      
+      const newNum = Math.floor(Math.random() * 42) + 1;
+      setNumbers((prev) => {
+        const updated = [...prev];
+        updated[i] = newNum;
+        return updated;
+      });
+    }
+    setIsGenerating(false);
+    setCurrentIndex(-1);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen flex flex-col items-center justify-center font-sans text-slate-900">
+      <Navbar></Navbar>
+      <h1 className="text-3xl font-extrabold tracking-[0.2em] mb-16 uppercase text-slate-700 opacity-90 drop-shadow-sm">
+        Michaellotto
+      </h1>
+      
+      <div className="flex justify-center w-full mb-8">
+        <div className="mx-4 number-node pl-2">
+          <label className="input-label mr-2" htmlFor="bet-amount">Lotto Size</label>
+          <div className="input-container">
+            <input type="number" id="bet-amount" max={9} placeholder="0" />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mx-4 number-node pl-2" >
+            <label className="input-label mr-2 p-" htmlFor="bet-amount">Lotto Max</label>
+            <div className="input-container">
+              <input type="number" id="bet-amount" placeholder="0" />
+            </div>
         </div>
-      </main>
+      </div>
+      
+
+      <div className="flex gap-4 md:gap-6 mb-16">
+        {numbers.map((num, idx) => (
+          <div
+            key={idx}
+            className={`w-14 h-14 md:w-20 md:h-20 flex items-center justify-center rounded-3xl border-2 text-2xl font-semibold transition-all duration-700 shadow-sm ${
+              num ? 'border-red-300 text-red-600 bg-red-50' : 'border-slate-200 text-slate-400 bg-white/50'
+            } ${currentIndex === idx ? 'ring-4 ring-yellow-300 ring-offset-2 scale-110 bg-white' : ''}`}
+          >
+            {currentIndex === idx ? <ShufflingNumber /> : num || '—'}
+          </div>
+        ))}
+      </div>
+
+      <button
+        onClick={generateLotto}
+        disabled={isGenerating}
+        className={`px-10 py-3 rounded-full border-2 border-yellow-400 hover:border-yellow-500 text-sm font-bold uppercase tracking-widest transition-all bg-yellow-400 text-yellow-900 hover:bg-yellow-500 hover:shadow-lg ${
+          isGenerating ? 'opacity-50 cursor-not-allowed grayscale' : 'active:scale-95'
+        }`}
+      >
+        {isGenerating ? 'Drawing...' : 'Start Draw'}
+      </button>
     </div>
   );
+}
+
+function ShufflingNumber() {
+  const [val, setVal] = useState(1);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVal(Math.floor(Math.random() * 64) + 1);
+    }, 80);
+    return () => clearInterval(interval);
+  }, []);
+  return <span className="animate-pulse">{val}</span>;
 }
